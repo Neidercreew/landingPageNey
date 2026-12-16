@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brisa Dorada · Demo de salón de belleza</title>
+<meta name="claude:search" content="Demo de sitio web para un salón de belleza ficticio: servicios con precios de ejemplo, reserva paso a paso por WhatsApp, galería, opiniones y horario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#150f14;--night2:#211820;--gold:#d9b66f;--gold2:#a98339;--blush:#f7e7ee;--rose:#ecc9d8;--ink:#2a1823;--orchid:#c9468f;--line:rgba(217,182,111,.35);--wa:#1f8f4e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--night);color:#f6eef2;font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,46px)}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(36px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.light{background:var(--blush);color:var(--ink)}
+.light .muted{color:#6d5262}
+.muted{color:#c9b3bf}
+.small{font-size:14px}
+.script{font-family:"Great Vibes",cursive;font-size:clamp(28px,4.4vw,40px);color:var(--gold);line-height:1.1}
+.demo{background:var(--orchid);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(21,15,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{font-family:"Playfair Display",serif;font-weight:700;font-size:22px;color:var(--gold);text-decoration:none;white-space:nowrap}
+.logo small{display:block;font:500 11px "DM Sans",sans-serif;color:#c9b3bf;letter-spacing:.02em}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:99px;font-size:15px;color:#eadbe3}
+nav a:hover{background:var(--night2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;border:0;font-weight:700;text-decoration:none;white-space:nowrap}
+.gold{background:linear-gradient(180deg,#ecd29a,var(--gold) 55%,var(--gold2));color:#22160f}
+.ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}
+.light .ghost{border-color:var(--ink);color:var(--ink)}
+@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto;padding:0 16px}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,8vw,88px);color:var(--gold);font-weight:700}
+.hero .sub{font:600 13px "DM Sans";color:#eadbe3;letter-spacing:.02em;margin-top:6px}
+.lead{font-size:clamp(17px,2vw,20px);max-width:34em;margin-top:18px;color:#eadbe3}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:8px 14px;border-radius:99px;background:var(--night2);font-size:15px}
+.stars{color:var(--gold);letter-spacing:2px}
+.art{position:relative}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.art{max-width:360px;margin:0 auto;order:-1}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:#eadbe3}
+/* servicios */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #d9b3c6;background:#fff;color:var(--ink);font-weight:500}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.catintro{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin:20px 0 10px}
+.catintro svg{border-radius:18px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.svc{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:14px 14px 14px 18px;border:1.5px solid transparent}
+.svc.on{border-color:var(--orchid);background:#fff6fa}
+.svc div{flex:1}
+.svc b{display:block;font-weight:700}
+.svc .muted{font-size:14px}
+.price{font-family:"Playfair Display",serif;font-weight:700;font-size:19px;white-space:nowrap}
+.add{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:22px;line-height:1}
+.svc.on .add{background:var(--orchid);border-color:var(--orchid);color:#fff}
+.note{font-size:14px;margin-top:14px}
+/* reserva */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.book{grid-template-columns:1fr}}
+.card{background:var(--night2);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.step{padding-block:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.step:last-child{border:0}
+.step h3{font-size:21px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.step h3 i{font:700 14px "DM Sans";font-style:normal;color:var(--night);background:var(--gold);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:99px;background:#3a2a35;font-size:15px}
+.chip button{width:32px;height:32px;border-radius:50%;border:0;background:#4b3845;color:#fff}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{flex:none;scroll-snap-align:start;width:72px;min-height:72px;border-radius:16px;border:1.5px solid #4b3845;background:transparent;color:#f6eef2;display:grid;place-items:center;padding:6px 0;line-height:1.2}
+.day b{font-size:22px;font-family:"Playfair Display",serif}
+.day small{font-size:13px;color:#c9b3bf}
+.day[aria-pressed=true],.slot[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#22160f}
+.day[aria-pressed=true] small{color:#22160f}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.slot{min-height:44px;border-radius:12px;border:1.5px solid #4b3845;background:transparent;color:#f6eef2}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-size:15px;margin:10px 0 6px;color:#eadbe3}
+input,select,textarea{width:100%;font:16px "DM Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #4b3845;background:#1a1218;color:#f6eef2}
+textarea{min-height:84px;resize:vertical}
+.sum{position:sticky;top:90px}
+.sum h3{font-size:26px;color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.row span:last-child{text-align:right}
+.total{font-family:"Playfair Display",serif;font-size:30px;color:var(--gold)}
+.wa{background:var(--wa);color:#fff;width:100%;margin-top:18px;min-height:52px;font-size:17px}
+.err{color:#ffb3cf;font-size:15px;margin-top:10px;min-height:1.2em}
+/* galeria */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:none;width:min(78vw,280px);margin:0;scroll-snap-align:start}
+.gal svg{border-radius:20px;width:100%;height:auto}
+.gal figcaption{margin-top:10px;font-weight:500}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px}
+/* opiniones */
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score b{font-family:"Playfair Display",serif;font-size:64px;color:var(--gold);line-height:1}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:26px}
+blockquote{margin:0;background:var(--night2);border-radius:20px;padding:22px;border:1px solid var(--line)}
+blockquote p{font-family:"Playfair Display",serif;font-style:italic;font-size:19px;line-height:1.4}
+blockquote footer{margin-top:14px;font-size:14px;color:#c9b3bf}
+/* ubicacion */
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,36px)}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e3c7d4}
+.hours .today{font-weight:700;color:var(--orchid)}
+.amen{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.amen span{background:#fff;border-radius:99px;padding:7px 14px;font-size:15px}
+footer.site{text-align:center}
+footer.site .logo{font-size:30px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:12px 18px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:50;max-width:90vw;font-size:15px}
+.fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+/* modal */
+.over{position:fixed;inset:0;background:rgba(10,6,9,.78);z-index:60;display:grid;place-items:center;padding:16px}
+.over[hidden]{display:none}
+.phone{width:min(360px,100%);max-height:92vh;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:#efe7de;color:#111;border:8px solid #0c090b}
+.phone .top{background:#075e54;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.phone .av{width:38px;height:38px;border-radius:50%;background:var(--night);display:grid;place-items:center;color:var(--gold);font-family:"Playfair Display";font-weight:700}
+.phone .top small{display:block;opacity:.85;font-size:13px}
+.chat{padding:16px 12px;overflow:auto;flex:1}
+.bubble{background:#d9fdd3;border-radius:12px 0 12px 12px;padding:10px 12px;margin-left:auto;max-width:92%;white-space:pre-wrap;font-size:15px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bubble time{display:block;text-align:right;font-size:12px;color:#5b6b5e;margin-top:4px}
+.sys{background:#fff7d6;color:#5a4a1a;font-size:13px;border-radius:10px;padding:8px 10px;margin:0 auto 12px;text-align:center;max-width:95%}
+.phone .act{display:flex;gap:8px;padding:12px;background:#f7f2ee}
+.phone .act .btn{flex:1;padding:0 10px}
+.dark{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<div class="demo"><a href="../../#demos" style="font-weight:700">← Volver al portafolio</a> · Demo hecho por Neider Peña. Brisa Dorada es un salón ficticio: nombre, opiniones, precios, horario y datos de contacto son de ejemplo.</div>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#inicio">Brisa Dorada<small>Alta peluquería</small></a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a><a href="#reservar">Reservar</a><a href="#galeria">Galería</a><a href="#opiniones">Opiniones</a><a href="#ubicacion">Ubicación y horario</a>
+    </nav>
+    <a class="btn gold" href="#reservar">Reservar cita</a>
+  </div>
+</header>
+
+<main>
+<section class="band" id="inicio">
+  <div class="wrap hero">
+    <div>
+      <h1>Brisa Dorada</h1>
+      <p class="sub">ALTA PELUQUERÍA · BOGOTÁ</p>
+      <p class="script">Spa de uñas, corporal y barber shop</p>
+      <p class="lead">Color de fantasía, balayage, uñas con diseño, pestañas y cejas. Mira los servicios, elige tu día y hora, y confirma tu cita por WhatsApp en menos de un minuto.</p>
+      <div class="ctas">
+        <a class="btn gold" href="#reservar">Reservar mi cita</a>
+        <a class="btn ghost" href="#servicios">Ver servicios y precios</a>
+      </div>
+      <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4,9</b> · 120 opiniones de ejemplo</span></div>
+      <div class="tags"><span>Colorimetría</span><span>Color de fantasía</span><span>Uñas</span><span>Pestañas y cejas</span><span>Barbería</span></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 400 440" role="img" aria-label="Ilustración: clienta con cabello largo en degradado azul a lila, capa de salón y tijeras doradas">
+        <defs>
+          <linearGradient id="om" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26206b"/><stop offset=".35" stop-color="#2f4fe0"/><stop offset=".7" stop-color="#6a63ee"/><stop offset="1" stop-color="#c58ef0"/></linearGradient>
+          <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dea8"/><stop offset="1" stop-color="#a98339"/></linearGradient>
+          <linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1cdb6"/><stop offset="1" stop-color="#d9a68a"/></linearGradient>
+        </defs>
+        <circle cx="205" cy="205" r="182" fill="#211820"/>
+        <path d="M205 23a182 182 0 1 1-150 80" fill="none" stroke="url(#gd)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M330 70c40 30 55 80 40 125" fill="none" stroke="url(#gd)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M118 170C100 70 300 40 290 170c10 60 40 110 15 160 30 40-5 70 13 100H82c18-30-14-60 14-100-24-50 4-100 22-160z" fill="url(#om)"/>
+        <rect x="183" y="270" width="44" height="60" rx="18" fill="#d9a68a"/>
+        <path d="M96 440c10-80 64-122 109-122s99 42 109 122z" fill="#0f0b0e"/>
+        <path d="M150 360c20 10 90 10 110 0" stroke="#2c2229" stroke-width="3" fill="none"/>
+        <ellipse cx="205" cy="190" rx="76" ry="98" fill="url(#sk)"/>
+        <path d="M128 190c2-80 60-118 120-110 40 6 52 40 44 80-20-40-70-62-120-36-22 12-34 36-44 66z" fill="url(#om)"/>
+        <path d="M160 196q16 12 32 0M218 196q16 12 32 0" stroke="#2a1823" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M164 201l-4 8M171 205l-2 8M179 206v8M187 204l2 8M222 204l-2 8M230 206v8M238 205l2 8M245 201l4 8" stroke="#2a1823" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M158 180q18-10 36-2M216 178q18-8 36 2" stroke="#4a2c22" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M188 252q17 10 34 0q-17 14-34 0z" fill="#c9468f"/>
+        <path d="M122 200c-26 50 10 90-14 140-18 40 16 58-4 92" fill="none" stroke="url(#om)" stroke-width="30" stroke-linecap="round"/>
+        <path d="M288 200c26 50-10 90 14 140 18 40-16 58 4 92" fill="none" stroke="url(#om)" stroke-width="30" stroke-linecap="round"/>
+        <path d="M118 230c-14 34 8 60-6 96M292 230c14 34-8 60 6 96" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+        <g transform="translate(300 330) rotate(-30)" fill="none" stroke="url(#gd)" stroke-width="7" stroke-linecap="round">
+          <circle cx="-14" cy="44" r="13"/><circle cx="14" cy="44" r="13"/><path d="M-8 32 L10-30M8 32-10-30"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Servicios</h2><p class="muted" style="margin-top:8px">Toca + para agregar un servicio a tu cita.</p></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Categorías" id="tabs"></div>
+    <div class="catintro" id="catintro"></div>
+    <div class="list" id="list"></div>
+    <p class="note muted">Precios de ejemplo para este demo. El salón pone sus precios reales; los marcados "desde" dependen del largo del cabello o del diseño.</p>
+  </div>
+</section>
+
+<section class="band" id="reservar">
+  <div class="wrap">
+    <div class="head"><div><h2>Reserva tu cita</h2><p class="muted" style="margin-top:8px">Elige servicio, día y hora. El salón confirma por WhatsApp y llegas sin esperar.</p></div></div>
+    <div class="book">
+      <form class="card" id="form" novalidate>
+        <div class="step">
+          <h3><i>1</i>Servicios</h3>
+          <div class="chips" id="picked"></div>
+          <p class="muted small" id="pickhint" style="margin-top:8px"></p>
+        </div>
+        <div class="step">
+          <h3><i>2</i>Día</h3>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="step">
+          <h3><i>3</i>Hora</h3>
+          <div class="slots" id="slots"></div>
+          <p class="muted small" style="margin-top:10px">Disponibilidad de ejemplo. En la versión real el salón marca sus horas ocupadas.</p>
+        </div>
+        <div class="step">
+          <h3><i>4</i>Tus datos</h3>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" autocomplete="given-name" placeholder="Tu nombre">
+          <label for="pro">Profesional</label>
+          <select id="pro"><option>Sin preferencia</option><option>Colorista</option><option>Manicurista</option><option>Especialista en pestañas y cejas</option><option>Barbero</option></select>
+          <label for="nota">Nota (opcional)</label>
+          <textarea id="nota" placeholder="Ej.: quiero un azul como el de la foto, tengo el cabello largo"></textarea>
+        </div>
+      </form>
+      <aside class="card sum" aria-live="polite">
+        <h3>Tu cita</h3>
+        <div id="sum"></div>
+        <button class="btn wa" id="send" type="button">Pedir cita por WhatsApp</button>
+        <p class="err" id="err"></p>
+        <p class="muted small">Demo: no se envía nada. Verás cómo le llegaría el mensaje al salón.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="galeria">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Galería</h2><p class="muted" style="margin-top:8px">Ilustraciones de muestra: aquí irán las fotos reales de sus trabajos.</p></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Siguiente">›</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galería de trabajos"></div>
+  </div>
+</section>
+
+<section class="band" id="opiniones">
+  <div class="wrap">
+    <div class="score"><b>4,9</b><div><div class="stars" style="font-size:22px" aria-hidden="true">★★★★★</div><p>120 opiniones de ejemplo</p></div></div>
+    <div class="quotes">
+      <blockquote><p>“Me hicieron un balayage precioso y me explicaron cómo cuidarlo en casa. Ya agendé la próxima cita.”</p><footer>Clienta de ejemplo · balayage</footer></blockquote>
+      <blockquote><p>“Puntuales, amables y el diseño de uñas quedó tal cual lo pedí.”</p><footer>Clienta de ejemplo · uñas</footer></blockquote>
+      <blockquote><p>“Reservar por WhatsApp desde la página fue rapidísimo. Muy buena atención.”</p><footer>Cliente de ejemplo · barbería</footer></blockquote>
+    </div>
+    <p class="muted small" style="margin-top:14px">Opiniones de ejemplo. En un sitio real se muestran opiniones verdaderas del negocio, con un botón que lleva a todas.</p>
+  </div>
+</section>
+
+<section class="band light" id="ubicacion">
+  <div class="wrap loc">
+    <div>
+      <h2>Dónde estamos</h2>
+      <p style="margin-top:16px;font-size:20px;font-family:'Playfair Display',serif">Calle 00 # 00-00 (dirección de ejemplo)</p>
+      <p class="muted">Bogotá, Colombia</p>
+      <div class="ctas"><button class="btn dark" type="button" data-toast="En el sitio real, este botón abre la ruta en Google Maps.">Cómo llegar</button><button class="btn ghost" type="button" data-toast="En el sitio real, este botón llama al salón.">Llamar</button></div>
+      <div class="amen"><span>Pago con tarjeta y celular</span><span>Acceso para silla de ruedas</span><span>Sala de espera</span></div>
+    </div>
+    <div>
+      <h2>Horario</h2>
+      <div class="hours" id="hours" style="margin-top:16px"></div>
+      <p class="muted small" style="margin-top:10px">Horario de ejemplo.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band site">
+  <p class="logo">Brisa Dorada</p>
+  <p class="script" style="font-size:30px">Alta peluquería</p>
+  <p class="muted small" style="margin-top:18px">Demo de ejemplo · Diseño y desarrollo web: Neider Peña · diciembre de 2026</p>
+</footer>
+
+<a class="btn gold fab" href="#reservar" id="fab">Reservar</a>
+
+<div class="over" id="over" hidden>
+  <div class="phone" role="dialog" aria-modal="true" aria-labelledby="wat">
+    <div class="top"><div class="av">BD</div><div><b id="wat">Brisa Dorada</b><small>+57 300 000 0000 · número de ejemplo</small></div></div>
+    <div class="chat">
+      <p class="sys">Demo: este es el mensaje que recibiría el salón. No se envió nada.</p>
+      <div class="bubble"><span id="msg"></span><time id="msgtime"></time></div>
+    </div>
+    <div class="act"><button class="btn ghost" type="button" id="copy" style="color:#075e54;border-color:#075e54">Copiar mensaje</button><button class="btn gold" type="button" id="close">Listo</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+n.toLocaleString('es-CO');
+const ic={
+hair:'<svg viewBox="0 0 120 120"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4fe0"/><stop offset="1" stop-color="#c58ef0"/></linearGradient></defs><rect width="120" height="120" fill="#2a1823"/><path d="M30 10c-10 30 14 40 2 70-6 16 6 24 0 36M52 6c-10 34 14 44 2 74-6 16 6 24 0 36M74 6c-10 34 14 44 2 74-6 16 6 24 0 36M96 10c-10 30 14 40 2 70-6 16 6 24 0 36" fill="none" stroke="url(#g1)" stroke-width="16" stroke-linecap="round"/></svg>',
+nails:'<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#f1c9da"/><g fill="#e8b79c"><rect x="14" y="40" width="20" height="90" rx="10"/><rect x="38" y="24" width="20" height="100" rx="10"/><rect x="62" y="20" width="20" height="100" rx="10"/><rect x="86" y="32" width="20" height="100" rx="10"/></g><g><rect x="16" y="42" width="16" height="24" rx="8" fill="#fff"/><rect x="40" y="26" width="16" height="26" rx="8" fill="#8a6fe6"/><rect x="64" y="22" width="16" height="26" rx="8" fill="#fff"/><rect x="88" y="34" width="16" height="24" rx="8" fill="#c9468f"/></g><path d="M72 32c-3-4-8 0-4 4l4 4 4-4c4-4-1-8-4-4z" fill="#c9468f"/></svg>',
+lash:'<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#f7e7ee"/><path d="M18 40q42-18 84 0" stroke="#4a2c22" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 64q42 26 84 0" stroke="#2a1823" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M28 72l-6 14M40 78l-3 16M52 81l-1 17M64 81l1 17M76 78l3 16M88 72l6 14" stroke="#2a1823" stroke-width="4" stroke-linecap="round"/></svg>',
+face:'<svg viewBox="0 0 120 120"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dea8"/><stop offset="1" stop-color="#a98339"/></linearGradient></defs><rect width="120" height="120" fill="#2a1823"/><ellipse cx="60" cy="62" rx="30" ry="40" fill="#f1cdb6"/><path d="M46 60q6 5 12 0M64 60q6 5 12 0" stroke="#2a1823" stroke-width="2.5" fill="none"/><circle cx="60" cy="62" r="48" fill="none" stroke="url(#g2)" stroke-width="3"/><circle cx="40" cy="80" r="5" fill="#fff" opacity=".6"/><circle cx="82" cy="40" r="3" fill="#fff" opacity=".6"/></svg>',
+make:'<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#c9468f"/><rect x="34" y="50" width="22" height="56" rx="4" fill="#2a1823"/><rect x="36" y="22" width="18" height="30" rx="8" fill="#7d1748"/><rect x="64" y="40" width="26" height="66" rx="13" fill="#f7e7ee"/><circle cx="77" cy="30" r="10" fill="#d9b66f"/></svg>',
+barber:'<svg viewBox="0 0 120 120"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dea8"/><stop offset="1" stop-color="#a98339"/></linearGradient></defs><rect width="120" height="120" fill="#150f14"/><g transform="translate(60 60) rotate(-35)" fill="none" stroke="url(#g3)" stroke-width="6" stroke-linecap="round"><circle cx="-12" cy="34" r="10"/><circle cx="12" cy="34" r="10"/><path d="M-7 25 9-40M7 25-9-40"/></g></svg>'
+};
+const cats=[
+{id:'cabello',name:'Cabello y color',ic:'hair',txt:'Colorimetría, color de fantasía, balayage y tratamientos que reparan, hidratan, dan brillo y sellan puntas.',items:[
+['Corte dama',25000,45,''],['Cepillado',20000,40,''],['Tinte completo',80000,120,'desde'],['Color de fantasía',180000,210,'desde'],['Balayage o mechas',160000,180,'desde'],['Tratamiento reparador',60000,60,'desde'],['Extensiones de cabello',250000,150,'desde'],['Peinado para evento',45000,60,'']]},
+{id:'unas',name:'Uñas',ic:'nails',txt:'Manicure, pedicure y uñas con diseño: corazones, mariposas, efecto cromado y francés.',items:[
+['Manicure tradicional',18000,40,''],['Pedicure tradicional',25000,50,''],['Semipermanente',35000,60,''],['Uñas acrílicas o esculpidas',70000,120,'desde'],['Diseño por uña',3000,10,'desde'],['Spa de pies',40000,60,'']]},
+{id:'pestanas',name:'Pestañas y cejas',ic:'lash',txt:'Extensiones, lifting y diseño de cejas para una mirada definida.',items:[
+['Extensiones de pestañas',80000,120,'desde'],['Lifting de pestañas',50000,60,''],['Diseño de cejas',20000,30,''],['Depilación con hilo',15000,20,'desde'],['Laminado de cejas',45000,45,'']]},
+{id:'rostro',name:'Rostro y cuerpo',ic:'face',txt:'Limpieza facial, hidratación, tratamientos corporales y depilación.',items:[
+['Limpieza facial',70000,60,''],['Hidratación facial',60000,45,''],['Masaje relajante',70000,60,''],['Depilación con cera',15000,20,'desde']]},
+{id:'maquillaje',name:'Maquillaje',ic:'make',txt:'Maquillaje social y para fechas especiales.',items:[
+['Maquillaje social',70000,60,''],['Novias y quinceañeras',150000,90,'desde']]},
+{id:'barberia',name:'Barbería',ic:'barber',txt:'Corte y barba para caballero y niños.',items:[
+['Corte caballero',18000,30,''],['Arreglo de barba',12000,20,''],['Corte niño',15000,30,'']]}
+];
+const all={};cats.forEach(c=>c.items.forEach((it,i)=>{all[c.id+i]={name:it[0],price:it[1],min:it[2],from:it[3],cat:c.name}}));
+let cat='cabello';const picked=new Set();let day=null,time=null;
+const tabs=$('#tabs');
+tabs.innerHTML=cats.map(c=>`<button class="tab" role="tab" type="button" data-c="${c.id}" aria-selected="${c.id===cat}">${c.name}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cat=b.dataset.c;tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));renderList()});
+const dur=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')):m+' min';
+function renderList(){
+  const c=cats.find(x=>x.id===cat);
+  $('#catintro').innerHTML=ic[c.ic]+`<div><h3 style="font-size:26px">${c.name}</h3><p class="muted" style="margin-top:6px">${c.txt}</p></div>`;
+  $('#list').innerHTML=c.items.map((it,i)=>{const k=c.id+i,on=picked.has(k);return `<div class="svc${on?' on':''}"><div><b>${it[0]}</b><span class="muted">${dur(it[2])}</span></div><span class="price">${it[3]?'<small class="muted" style="font:14px DM Sans">desde </small>':''}${fmt(it[1])}</span><button class="add" type="button" data-k="${k}" aria-pressed="${on}" aria-label="${on?'Quitar':'Agregar'} ${it[0]}">${on?'✓':'+'}</button></div>`}).join('');
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;toggle(b.dataset.k,true)});
+function toggle(k,fromList){picked.has(k)?picked.delete(k):picked.add(k);renderList();renderPicked();renderSlots();renderSum();if(fromList&&picked.has(k))toast(all[k].name+' agregado a tu cita')}
+function renderPicked(){
+  const p=$('#picked');
+  p.innerHTML=[...picked].map(k=>`<span class="chip">${all[k].name}<button type="button" data-k="${k}" aria-label="Quitar ${all[k].name}">×</button></span>`).join('');
+  $('#pickhint').innerHTML=picked.size?'':'Aún no eliges servicios. <a href="#servicios">Ver la lista</a> y toca +.';
+}
+$('#picked').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.k)});
+const wd=['dom','lun','mar','mié','jue','vie','sáb'],wdl=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],mo=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const now=new Date();const days=[];for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);days.push(d)}
+$('#days').innerHTML=days.map((d,i)=>`<button class="day" type="button" data-i="${i}" aria-pressed="false"><small>${i===0?'Hoy':i===1?'Mañana':wd[d.getDay()]}</small><b>${d.getDate()}</b><small>${mo[d.getMonth()]}</small></button>`).join('');
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;day=+b.dataset.i;time=null;document.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSlots();renderSum()});
+const OPEN=10*60,CLOSE=21*60;
+const total=()=>[...picked].reduce((a,k)=>a+all[k].min,0);
+const hhmm=m=>{let h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');const ap=h<12?'a. m.':'p. m.';h=h%12||12;return h+':'+mm+' '+ap};
+function renderSlots(){
+  const s=$('#slots');
+  if(day===null){s.innerHTML='<p class="muted small">Primero elige un día.</p>';return}
+  const need=Math.max(total(),30),nowMin=now.getHours()*60+now.getMinutes();let out='';
+  for(let m=OPEN,i=0;m+need<=CLOSE;m+=30,i++){const busy=((day*7+i*3)%5===0)||(day===0&&m<=nowMin+30);out+=`<button class="slot" type="button" data-m="${m}" aria-pressed="${time===m}" ${busy?'disabled aria-label="'+hhmm(m)+' ocupado"':''}>${hhmm(m)}</button>`}
+  s.innerHTML=out||'<p class="muted small">No hay horas para esa duración ese día. Prueba otro día.</p>';
+}
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;time=+b.dataset.m;document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSum()});
+function price(){let t=0,from=false;picked.forEach(k=>{t+=all[k].price;if(all[k].from)from=true});return (from?'desde ':'')+fmt(t)}
+function renderSum(){
+  const d=day===null?'Por elegir':`${wdl[days[day].getDay()]} ${days[day].getDate()} de ${mo[days[day].getMonth()]}`;
+  $('#sum').innerHTML=`<div class="row"><span class="muted">Servicios</span><span>${picked.size?[...picked].map(k=>all[k].name).join(', '):'Por elegir'}</span></div><div class="row"><span class="muted">Día</span><span>${d}</span></div><div class="row"><span class="muted">Hora</span><span>${time===null?'Por elegir':hhmm(time)}</span></div><div class="row"><span class="muted">Duración aprox.</span><span>${picked.size?dur(total()):'–'}</span></div><div class="row" style="border:0;align-items:baseline"><span class="muted">Valor de ejemplo</span><span class="total">${picked.size?price():'$0'}</span></div>`;
+  $('#err').textContent='';
+}
+let lastFocus=null;
+$('#send').addEventListener('click',()=>{
+  const name=$('#nombre').value.trim();
+  const miss=[];if(!picked.size)miss.push('un servicio');if(day===null)miss.push('el día');if(time===null)miss.push('la hora');if(!name)miss.push('tu nombre');
+  if(miss.length){$('#err').textContent='Falta elegir '+miss.join(', ').replace(/, ([^,]*)$/,' y $1')+'.';return}
+  const d=days[day],nota=$('#nota').value.trim(),pro=$('#pro').value;
+  const lines=['Hola, Brisa Dorada 👋',`Soy ${name} y quiero reservar una cita:`,'',...[...picked].map(k=>'• '+all[k].name),'',`📅 ${wdl[d.getDay()]} ${d.getDate()} de ${mo[d.getMonth()]}`,`🕒 ${hhmm(time)} (aprox. ${dur(total())})`,`💇 Profesional: ${pro}`];
+  if(nota)lines.push('','Nota: '+nota);
+  lines.push('','¿Me confirman, por favor? Gracias.');
+  $('#msg').textContent=lines.join('\n');
+  const t=new Date();$('#msgtime').textContent=hhmm(t.getHours()*60+t.getMinutes())+' ✓✓';
+  lastFocus=document.activeElement;$('#over').hidden=false;$('#close').focus();
+});
+const closeM=()=>{$('#over').hidden=true;lastFocus&&lastFocus.focus()};
+$('#close').addEventListener('click',closeM);
+$('#over').addEventListener('click',e=>{if(e.target.id==='over')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#over').hidden)closeM()});
+$('#copy').addEventListener('click',()=>{const txt=$('#msg').textContent;try{navigator.clipboard.writeText(txt).then(()=>toast('Mensaje copiado'),()=>sel())}catch(_){sel()}});
+function sel(){const r=document.createRange();r.selectNodeContents($('#msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Mensaje seleccionado: cópialo con tu teclado')}
+let tt=null;
+function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;clearTimeout(tt);tt=setTimeout(()=>el.remove(),2600)}
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+const gal=[['hair','Color de fantasía azul a lila'],['nails','Uñas con diseño de corazones'],['lash','Extensiones de pestañas'],['face','Limpieza e hidratación facial'],['make','Maquillaje para eventos'],['barber','Corte y barba']];
+$('#gal').innerHTML=gal.map(g=>`<figure>${ic[g[0]].replace('<svg ','<svg role="img" aria-label="Ilustración de muestra: '+g[1]+'" ')}<figcaption>${g[1]}</figcaption></figure>`).join('');
+const gEl=$('#gal');const step=dir=>{const f=gEl.querySelector('figure');gEl.scrollBy({left:dir*(f.offsetWidth+14),behavior:'smooth'})};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+gEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+const order=[1,2,3,4,5,6,0];
+$('#hours').innerHTML=order.map(i=>`<div class="${i===now.getDay()?'today':''}"><span>${wdl[i]}${i===now.getDay()?' (hoy)':''}</span><span>10:00 a. m. – 9:00 p. m.</span></div>`).join('');
+const fab=$('#fab'),res=$('#reservar');
+const io=new IntersectionObserver(en=>{fab.hidden=en[0].isIntersecting},{threshold:.15});io.observe(res);
+renderList();renderPicked();renderSlots();renderSum();
+}
+</script>
+</body>
+</html>
