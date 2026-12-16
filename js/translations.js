@@ -34,6 +34,7 @@ const TRANSLATIONS = Object.freeze({
     "nav.services": "Servicios",
     "nav.skills": "Stack",
     "nav.projects": "Proyectos",
+    "nav.demos": "Demos",
     "nav.contact": "Contacto",
     "nav.open": "Abrir menú",
     "nav.close": "Cerrar menú",
@@ -123,6 +124,15 @@ const TRANSLATIONS = Object.freeze({
     "projects.p6_title": "Consultas de segmentación",
     "projects.p6_text": "Ejercicios de consulta con JOIN, CASE, GROUP BY y HAVING para clasificar registros y resumir grupos por categoría.",
 
+    /* Demos */
+    "demos.eyebrow": "Demos",
+    "demos.title": "Así podría verse la página de tu negocio",
+    "demos.intro": "Prototipos funcionales que construyo para mostrar ideas antes de empezar un proyecto. Los negocios, nombres y datos son de ejemplo.",
+    "demos.view": "Ver demo",
+    "demos.d1_tag": "Landing page · Negocio local",
+    "demos.d1_title": "Salón de belleza",
+    "demos.d1_text": "Página para celular con servicios y precios por categoría, reserva de cita paso a paso que arma el mensaje de WhatsApp, galería, opiniones y horario.",
+
     /* Contacto */
     "contact.eyebrow": "Contacto",
     "contact.title": "Hablemos",
@@ -175,6 +185,7 @@ const TRANSLATIONS = Object.freeze({
     "nav.services": "Services",
     "nav.skills": "Stack",
     "nav.projects": "Projects",
+    "nav.demos": "Demos",
     "nav.contact": "Contact",
     "nav.open": "Open menu",
     "nav.close": "Close menu",
@@ -263,6 +274,15 @@ const TRANSLATIONS = Object.freeze({
     "projects.p6_tag": "SQL · Practice challenge",
     "projects.p6_title": "Segmentation queries",
     "projects.p6_text": "Query exercises with JOIN, CASE, GROUP BY and HAVING to classify records and summarize groups by category.",
+
+    /* Demos */
+    "demos.eyebrow": "Demos",
+    "demos.title": "What your business website could look like",
+    "demos.intro": "Working prototypes I build to show ideas before a project starts. The businesses, names and details are examples.",
+    "demos.view": "View demo",
+    "demos.d1_tag": "Landing page · Local business",
+    "demos.d1_title": "Beauty salon",
+    "demos.d1_text": "Mobile-first page with services and prices by category, step-by-step booking that drafts the WhatsApp message, gallery, reviews and opening hours.",
 
     /* Contact */
     "contact.eyebrow": "Contact",

@@ -47,7 +47,7 @@
     langToggle: document.getElementById("lang-toggle"),
     navLinks: document.querySelectorAll(".nav__link"),
     filterButtons: document.querySelectorAll(".filters__btn"),
-    projects: document.querySelectorAll(".project"),
+    projects: document.querySelectorAll("#projects-grid .project"),
     ctaLinks: document.querySelectorAll("[data-cta]"),
     form: document.getElementById("contact-form"),
     submitButton: document.getElementById("form-submit"),
