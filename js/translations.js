@@ -132,6 +132,9 @@ const TRANSLATIONS = Object.freeze({
     "demos.d1_tag": "Landing page · Negocio local",
     "demos.d1_title": "Salón de belleza",
     "demos.d1_text": "Página para celular con servicios y precios por categoría, reserva de cita paso a paso que arma el mensaje de WhatsApp, galería, opiniones y horario.",
+    "demos.d2_tag": "Reservas en línea · Barbería",
+    "demos.d2_title": "Barbería con reservas",
+    "demos.d2_text": "Reserva en cuatro pasos con los turnos libres de cada barbero, precios claros, horario en vivo, antes y después, y una vitrina 3D con el poste de barbería.",
 
     /* Contacto */
     "contact.eyebrow": "Contacto",
@@ -283,6 +286,9 @@ const TRANSLATIONS = Object.freeze({
     "demos.d1_tag": "Landing page · Local business",
     "demos.d1_title": "Beauty salon",
     "demos.d1_text": "Mobile-first page with services and prices by category, step-by-step booking that drafts the WhatsApp message, gallery, reviews and opening hours.",
+    "demos.d2_tag": "Online booking · Barbershop",
+    "demos.d2_title": "Barbershop with booking",
+    "demos.d2_text": "Four-step booking with each barber's free slots, clear prices, live opening hours, before and after, and a 3D showcase with the barber pole.",
 
     /* Contact */
     "contact.eyebrow": "Contact",
