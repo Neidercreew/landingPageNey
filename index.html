@@ -276,9 +276,23 @@ app.<span class="tok-fn">post</span>(<span class="tok-str">'/api/contact'</span>
           <button type="button" class="filters__btn is-active" data-filter="all" aria-pressed="true" data-i18n="projects.f_all">Todos</button>
           <button type="button" class="filters__btn" data-filter="data" aria-pressed="false" data-i18n="projects.f_data">Datos</button>
           <button type="button" class="filters__btn" data-filter="dev" aria-pressed="false" data-i18n="projects.f_dev">Desarrollo</button>
+          <button type="button" class="filters__btn" data-filter="demo" aria-pressed="false" data-i18n="projects.f_demo">Demos</button>
         </div>
 
         <div class="grid grid--3" id="projects-grid">
+
+          <article class="project" data-category="dev demo">
+            <span class="tag tag--dev" data-i18n="projects.p9_tag">Demo · Negocio local</span>
+            <h3 class="project__title" data-i18n="projects.p9_title">Barbería con reservas en línea</h3>
+            <p class="project__text" data-i18n="projects.p9_text">Página de ejemplo para una barbería de barrio: el cliente reserva servicio, barbero y hora, con una sección 3D en WebGL, versión en español e inglés y un panel de inventario para el negocio.</p>
+            <ul class="project__stack">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>WebGL</li>
+            </ul>
+            <div class="project__actions">
+              <a class="project__link" href="https://barberia-demo-neider.netlify.app/" target="_blank" rel="noopener noreferrer" data-i18n="projects.view_demo">Ver demo</a>
+              <a class="project__link" href="https://github.com/Neidercreew/barberia-demo" target="_blank" rel="noopener noreferrer" data-i18n="projects.view_code">Ver código</a>
+            </div>
+          </article>
 
           <article class="project" data-category="dev">
             <span class="tag tag--dev" data-i18n="projects.p1_tag">App móvil · Full Stack</span>
@@ -332,7 +346,7 @@ app.<span class="tok-fn">post</span>(<span class="tok-str">'/api/contact'</span>
             <a class="project__link" href="https://github.com/Neidercreew/landingPageNey" target="_blank" rel="noopener noreferrer" data-i18n="projects.view_code">Ver código</a>
           </article>
 
-          <article class="project" data-category="dev">
+          <article class="project" data-category="dev demo">
             <span class="tag tag--dev" data-i18n="projects.p8_tag">Web · Animación</span>
             <h3 class="project__title" data-i18n="projects.p8_title">Invitación digital animada</h3>
             <p class="project__text" data-i18n="projects.p8_text">Invitación para celular con escenas animadas, ilustraciones SVG hechas en código y música. Todo cabe en un solo archivo HTML que funciona sin internet.</p>
